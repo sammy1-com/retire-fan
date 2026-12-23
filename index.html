@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retire-fan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>retire-fan</h1>
+  <p class="lede">A single "you will have X" number hides how wide the range of outcomes is. This runs 2000 random futures and draws the spread.</p>
+</header>
+
+<main class="layout">
+  <form id="inputs" class="inputs" autocomplete="off" aria-label="Assumptions">
+    <h2>Assumptions</h2>
+    <label>Current savings <input type="number" id="savings" value="10000" min="0" step="1000"></label>
+    <label>Monthly contribution <input type="number" id="monthly" value="500" min="0" step="50"></label>
+    <label>Years <input type="number" id="years" value="25" min="1" max="50" step="1"></label>
+    <label>Expected annual return (%) <input type="number" id="ret" value="6" min="-20" max="30" step="0.5"></label>
+    <label>Volatility (% per year) <input type="number" id="vol" value="15" min="0" max="80" step="1"></label>
+    <label>Inflation (% per year) <input type="number" id="infl" value="2.5" min="0" max="30" step="0.5"></label>
+    <label>Target amount <input type="number" id="target" value="400000" min="0" step="10000"></label>
+    <label class="check"><input type="checkbox" id="real"> Show in today's money</label>
+    <p id="problem" class="problem" role="alert"></p>
+    <button type="button" id="again">Run again</button>
+    <p class="seed">Seed <span id="seed"></span>. Same seed, same paths.</p>
+  </form>
+
+  <section class="results" aria-label="Results">
+    <div class="chart-head">
+      <h2 id="chart-title">Projected balance</h2>
+      <p id="chart-sub"></p>
+    </div>
+    <p id="readout" class="readout"></p>
+    <div id="chart-wrap"></div>
+    <p class="legend"><span class="sw band1"></span>10th to 90th percentile <span class="sw band2"></span>25th to 75th <span class="sw med"></span>median <span class="sw tgt"></span>target</p>
+
+    <dl class="tiles">
+      <div><dt>Median final</dt><dd id="t-median"></dd></div>
+      <div><dt>10th percentile</dt><dd id="t-p10"></dd></div>
+      <div><dt>90th percentile</dt><dd id="t-p90"></dd></div>
+      <div><dt>Total put in</dt><dd id="t-put"></dd></div>
+      <div class="hit"><dt>Chance of reaching target</dt><dd id="t-chance"></dd></div>
+    </dl>
+
+    <p class="caveat">Each path is a random draw from a simple model: monthly returns follow a normal distribution with the average and volatility you chose. Real markets have fatter tails, and bad stretches come in clusters, so the true spread is probably wider than this. This is a way to see how uncertain a projection is. It is not advice.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
